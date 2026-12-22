@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Tab icon select effects ported from Essentials (AnimatedToolbarIcon.kt, MIT, sameerasw.com).
-package com.shrey.otakit.core.ui.m3e
+package com.shrey.otakit.ui.m3e
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing

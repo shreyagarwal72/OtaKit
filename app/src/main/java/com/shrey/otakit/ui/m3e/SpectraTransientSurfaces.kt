@@ -1,4 +1,4 @@
-package com.shrey.otakit.core.ui.m3e
+package com.shrey.otakit.ui.m3e
 
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.shape.RoundedCornerShape

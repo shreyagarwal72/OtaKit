@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Adapted from Zenith's FeaturedCarousel (https://github.com/1372Slash/Zenith, GPL-3.0).
-package com.shrey.otakit.core.ui.m3e
+package com.shrey.otakit.ui.m3e
 import androidx.compose.foundation.basicMarquee
 
 import androidx.compose.animation.AnimatedContent

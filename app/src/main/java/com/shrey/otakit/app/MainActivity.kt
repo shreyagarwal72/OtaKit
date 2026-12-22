@@ -19,4 +19,8 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    companion object {
+        const val ACTION_OPEN_DOWNLOADS = "com.shrey.otakit.ACTION_OPEN_DOWNLOADS"
+    }
 }

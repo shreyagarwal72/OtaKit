@@ -19,7 +19,6 @@ package com.shrey.otakit.core.preferences
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.appcompat.app.AppCompatDelegate
-import com.shrey.otakit.core.ui.theme.ThemeMode
 import com.shrey.otakit.feature.widget.OtaAppWidgetProvider
 import com.materialkolor.PaletteStyle
 import dagger.hilt.android.qualifiers.ApplicationContext

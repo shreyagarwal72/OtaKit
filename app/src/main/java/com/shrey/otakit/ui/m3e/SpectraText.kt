@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-package com.shrey.otakit.core.ui.m3e
+package com.shrey.otakit.ui.m3e
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable

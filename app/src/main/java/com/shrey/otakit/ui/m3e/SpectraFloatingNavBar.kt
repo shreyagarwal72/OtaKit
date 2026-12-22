@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Layout, liquid pill and back-collapse motion ported from Essentials
 // (EssentialsFloatingToolbar.kt, MIT, sameerasw.com).
-package com.shrey.otakit.core.ui.m3e
+package com.shrey.otakit.ui.m3e
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.material.icons.rounded.SmartToy

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 @file:OptIn(ExperimentalSharedTransitionApi::class)
 
-package com.shrey.otakit.core.ui.m3e
+package com.shrey.otakit.ui.m3e
 
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
