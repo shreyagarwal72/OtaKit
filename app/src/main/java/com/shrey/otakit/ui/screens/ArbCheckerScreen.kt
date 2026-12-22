@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -19,7 +21,6 @@ import androidx.compose.ui.unit.dp
 import com.shrey.otakit.ui.m3e.ExpressiveHeader
 import com.shrey.otakit.ui.m3e.PetalActionCard
 import com.shrey.otakit.ui.m3e.PetalGroup
-import com.shrey.otakit.ui.m3e.PetalGroupPosition
 import com.shrey.otakit.ui.m3e.PetalGroupTextFieldRow
 import com.shrey.otakit.ui.m3e.PetalStatusHeroCard
 
@@ -46,9 +47,9 @@ fun ArbCheckerScreen(
             PetalStatusHeroCard(
                 title = "No check run yet",
                 subtitle = "Enter a device model or OTA URL to check ARB index",
-                active = false,
+                statusText = "Idle",
                 icon = Icons.Rounded.Security,
-                onClick = { onCheck(model.trim()) },
+                statusActive = false,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
@@ -56,27 +57,32 @@ fun ArbCheckerScreen(
         }
         item {
             Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                PetalGroup {
+                PetalGroup(rowCount = 1) { _, pos ->
                     PetalGroupTextFieldRow(
+                        icon = Icons.Rounded.Security,
                         label = "Model or URL",
                         value = model,
                         onValueChange = { model = it },
                         placeholder = "e.g. CPH2585",
-                        position = PetalGroupPosition.SINGLE,
+                        position = pos,
                     )
                 }
             }
         }
         item {
             PetalActionCard(
-                title = "Check ARB",
-                subtitle = "Compare rollback protection index",
-                icon = Icons.Rounded.Security,
                 onClick = { onCheck(model.trim()) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
-            )
+            ) {
+                Text("Check ARB", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Compare rollback protection index",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }

@@ -11,8 +11,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Devices
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,7 +26,6 @@ import com.shrey.otakit.ui.m3e.PetalActionCard
 import com.shrey.otakit.ui.m3e.PetalFilterChip
 import com.shrey.otakit.ui.m3e.PetalGroup
 import com.shrey.otakit.ui.m3e.PetalGroupNavigationRow
-import com.shrey.otakit.ui.m3e.PetalGroupPosition
 import com.shrey.otakit.ui.m3e.SpectraSearchField
 
 @Composable
@@ -68,30 +68,34 @@ fun DevicesScreen(
                     PetalFilterChip(
                         selected = selectedFilter == label,
                         onClick = { selectedFilter = label },
-                        label = label,
+                        label = { Text(label) },
                     )
                 }
             }
         }
         item {
             PetalActionCard(
-                title = "Add Custom Device",
-                subtitle = "Configure model, region & NV ID",
-                icon = Icons.Rounded.Add,
                 onClick = onAddDevice,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
-            )
+            ) {
+                Text("Add Custom Device", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Configure model, region & NV ID",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
         item {
             Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                PetalGroup {
+                PetalGroup(rowCount = 1) { _, pos ->
                     PetalGroupNavigationRow(
                         title = "Sample Device",
                         subtitle = "Tap to view regions, specs & updates",
                         icon = Icons.Rounded.Devices,
-                        position = PetalGroupPosition.SINGLE,
+                        position = pos,
                         onClick = { onOpenDevice("sample") },
                     )
                 }

@@ -18,7 +18,6 @@ import androidx.compose.ui.unit.dp
 import com.shrey.otakit.ui.m3e.ExpressiveHeader
 import com.shrey.otakit.ui.m3e.PetalGroup
 import com.shrey.otakit.ui.m3e.PetalGroupNavigationRow
-import com.shrey.otakit.ui.m3e.PetalGroupPosition
 import com.shrey.otakit.ui.m3e.PetalSectionLabel
 
 @Composable
@@ -48,42 +47,44 @@ fun ToolsScreen(
         }
         item {
             Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                PetalGroup {
-                    PetalGroupNavigationRow(
-                        title = "Manual Query",
-                        subtitle = "Query server with custom model & version",
-                        icon = Icons.Rounded.Search,
-                        position = PetalGroupPosition.FIRST,
-                        onClick = onOpenManualQuery,
-                    )
-                    PetalGroupNavigationRow(
-                        title = "Link Resolver",
-                        subtitle = "Resolve & inspect direct OTA URLs",
-                        icon = Icons.Rounded.Link,
-                        position = PetalGroupPosition.MIDDLE,
-                        onClick = onOpenLinkResolver,
-                    )
-                    PetalGroupNavigationRow(
-                        title = "Partition Extractor",
-                        subtitle = "Extract boot, init_boot & other images",
-                        icon = Icons.Rounded.Unarchive,
-                        position = PetalGroupPosition.MIDDLE,
-                        onClick = onOpenPartitionExtractor,
-                    )
-                    PetalGroupNavigationRow(
-                        title = "ARB Checker",
-                        subtitle = "Check anti-rollback index before flashing",
-                        icon = Icons.Rounded.Security,
-                        position = PetalGroupPosition.MIDDLE,
-                        onClick = onOpenArbChecker,
-                    )
-                    PetalGroupNavigationRow(
-                        title = "JSON Inspector",
-                        subtitle = "Inspect raw server responses in-app",
-                        icon = Icons.Rounded.Code,
-                        position = PetalGroupPosition.LAST,
-                        onClick = onOpenJsonInspector,
-                    )
+                PetalGroup(rowCount = 5) { index, pos ->
+                    when (index) {
+                        0 -> PetalGroupNavigationRow(
+                            title = "Manual Query",
+                            subtitle = "Query server with custom model & version",
+                            icon = Icons.Rounded.Search,
+                            position = pos,
+                            onClick = onOpenManualQuery,
+                        )
+                        1 -> PetalGroupNavigationRow(
+                            title = "Link Resolver",
+                            subtitle = "Resolve & inspect direct OTA URLs",
+                            icon = Icons.Rounded.Link,
+                            position = pos,
+                            onClick = onOpenLinkResolver,
+                        )
+                        2 -> PetalGroupNavigationRow(
+                            title = "Partition Extractor",
+                            subtitle = "Extract boot, init_boot & other images",
+                            icon = Icons.Rounded.Unarchive,
+                            position = pos,
+                            onClick = onOpenPartitionExtractor,
+                        )
+                        3 -> PetalGroupNavigationRow(
+                            title = "ARB Checker",
+                            subtitle = "Check anti-rollback index before flashing",
+                            icon = Icons.Rounded.Security,
+                            position = pos,
+                            onClick = onOpenArbChecker,
+                        )
+                        else -> PetalGroupNavigationRow(
+                            title = "JSON Inspector",
+                            subtitle = "Inspect raw server responses in-app",
+                            icon = Icons.Rounded.Code,
+                            position = pos,
+                            onClick = onOpenJsonInspector,
+                        )
+                    }
                 }
             }
         }

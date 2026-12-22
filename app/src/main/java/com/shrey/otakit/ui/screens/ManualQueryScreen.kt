@@ -8,7 +8,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Devices
+import androidx.compose.material.icons.rounded.Public
+import androidx.compose.material.icons.rounded.SystemUpdate
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -19,7 +23,6 @@ import androidx.compose.ui.unit.dp
 import com.shrey.otakit.ui.m3e.ExpressiveHeader
 import com.shrey.otakit.ui.m3e.PetalActionCard
 import com.shrey.otakit.ui.m3e.PetalGroup
-import com.shrey.otakit.ui.m3e.PetalGroupPosition
 import com.shrey.otakit.ui.m3e.PetalGroupTextFieldRow
 
 @Composable
@@ -45,41 +48,50 @@ fun ManualQueryScreen(
         }
         item {
             Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                PetalGroup {
-                    PetalGroupTextFieldRow(
-                        label = "Device Model",
-                        value = model,
-                        onValueChange = { model = it },
-                        placeholder = "e.g. CPH2585",
-                        position = PetalGroupPosition.FIRST,
-                    )
-                    PetalGroupTextFieldRow(
-                        label = "OTA Version",
-                        value = version,
-                        onValueChange = { version = it },
-                        placeholder = "e.g. CPH2585_11.C.01_0010",
-                        position = PetalGroupPosition.MIDDLE,
-                    )
-                    PetalGroupTextFieldRow(
-                        label = "Region",
-                        value = region,
-                        onValueChange = { region = it },
-                        placeholder = "IN / EU / GL / CN",
-                        position = PetalGroupPosition.LAST,
-                    )
+                PetalGroup(rowCount = 3) { index, pos ->
+                    when (index) {
+                        0 -> PetalGroupTextFieldRow(
+                            icon = Icons.Rounded.Devices,
+                            label = "Device Model",
+                            value = model,
+                            onValueChange = { model = it },
+                            placeholder = "e.g. CPH2585",
+                            position = pos,
+                        )
+                        1 -> PetalGroupTextFieldRow(
+                            icon = Icons.Rounded.SystemUpdate,
+                            label = "OTA Version",
+                            value = version,
+                            onValueChange = { version = it },
+                            placeholder = "e.g. CPH2585_11.C.01_0010",
+                            position = pos,
+                        )
+                        else -> PetalGroupTextFieldRow(
+                            icon = Icons.Rounded.Public,
+                            label = "Region",
+                            value = region,
+                            onValueChange = { region = it },
+                            placeholder = "IN / EU / GL / CN",
+                            position = pos,
+                        )
+                    }
                 }
             }
         }
         item {
             PetalActionCard(
-                title = "Run Query",
-                subtitle = "Fetch latest build info",
-                icon = Icons.Rounded.Search,
                 onClick = { onQuery(model.trim(), version.trim(), region.trim()) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
-            )
+            ) {
+                Text("Run Query", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Fetch latest build info",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }

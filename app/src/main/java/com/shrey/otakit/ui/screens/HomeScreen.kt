@@ -10,10 +10,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.SystemUpdate
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -21,7 +22,6 @@ import com.shrey.otakit.ui.m3e.ExpressiveHeader
 import com.shrey.otakit.ui.m3e.PetalActionCard
 import com.shrey.otakit.ui.m3e.PetalGroup
 import com.shrey.otakit.ui.m3e.PetalGroupNavigationRow
-import com.shrey.otakit.ui.m3e.PetalGroupPosition
 import com.shrey.otakit.ui.m3e.PetalSectionLabel
 import com.shrey.otakit.ui.m3e.PetalStatusHeroCard
 
@@ -50,9 +50,11 @@ fun HomeScreen(
             PetalStatusHeroCard(
                 title = deviceName,
                 subtitle = currentBuild,
-                active = true,
+                statusText = "Ready",
                 icon = Icons.Rounded.SystemUpdate,
-                onClick = onCheckUpdates,
+                statusActive = true,
+                actionLabel = "Check",
+                onActionClick = onCheckUpdates,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
@@ -60,14 +62,18 @@ fun HomeScreen(
         }
         item {
             PetalActionCard(
-                title = "Check for Updates",
-                subtitle = "Query latest official OTA package",
-                icon = Icons.Rounded.Refresh,
                 onClick = onCheckUpdates,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
-            )
+            ) {
+                Text("Check for Updates", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Query latest official OTA package",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
         item {
             PetalSectionLabel(
@@ -77,35 +83,37 @@ fun HomeScreen(
         }
         item {
             Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                PetalGroup {
-                    PetalGroupNavigationRow(
-                        title = "Watchlist",
-                        subtitle = "Tracked devices & new build alerts",
-                        icon = Icons.Rounded.Star,
-                        position = PetalGroupPosition.FIRST,
-                        onClick = onOpenWatchlist,
-                    )
-                    PetalGroupNavigationRow(
-                        title = "Downloads",
-                        subtitle = "Active queue & completed packages",
-                        icon = Icons.Rounded.Download,
-                        position = PetalGroupPosition.MIDDLE,
-                        onClick = onOpenDownloads,
-                    )
-                    PetalGroupNavigationRow(
-                        title = "History",
-                        subtitle = "Previously checked & fetched builds",
-                        icon = Icons.Rounded.History,
-                        position = PetalGroupPosition.MIDDLE,
-                        onClick = onOpenHistory,
-                    )
-                    PetalGroupNavigationRow(
-                        title = "ARB Checker",
-                        subtitle = "Verify anti-rollback index safely",
-                        icon = Icons.Rounded.Security,
-                        position = PetalGroupPosition.LAST,
-                        onClick = onOpenArbChecker,
-                    )
+                PetalGroup(rowCount = 4) { index, pos ->
+                    when (index) {
+                        0 -> PetalGroupNavigationRow(
+                            title = "Watchlist",
+                            subtitle = "Tracked devices & new build alerts",
+                            icon = Icons.Rounded.Star,
+                            position = pos,
+                            onClick = onOpenWatchlist,
+                        )
+                        1 -> PetalGroupNavigationRow(
+                            title = "Downloads",
+                            subtitle = "Active queue & completed packages",
+                            icon = Icons.Rounded.Download,
+                            position = pos,
+                            onClick = onOpenDownloads,
+                        )
+                        2 -> PetalGroupNavigationRow(
+                            title = "History",
+                            subtitle = "Previously checked & fetched builds",
+                            icon = Icons.Rounded.History,
+                            position = pos,
+                            onClick = onOpenHistory,
+                        )
+                        else -> PetalGroupNavigationRow(
+                            title = "ARB Checker",
+                            subtitle = "Verify anti-rollback index safely",
+                            icon = Icons.Rounded.Security,
+                            position = pos,
+                            onClick = onOpenArbChecker,
+                        )
+                    }
                 }
             }
         }

@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -19,7 +21,6 @@ import androidx.compose.ui.unit.dp
 import com.shrey.otakit.ui.m3e.ExpressiveHeader
 import com.shrey.otakit.ui.m3e.PetalActionCard
 import com.shrey.otakit.ui.m3e.PetalGroup
-import com.shrey.otakit.ui.m3e.PetalGroupPosition
 import com.shrey.otakit.ui.m3e.PetalGroupTextFieldRow
 
 @Composable
@@ -43,27 +44,32 @@ fun LinkResolverScreen(
         }
         item {
             Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                PetalGroup {
+                PetalGroup(rowCount = 1) { _, pos ->
                     PetalGroupTextFieldRow(
+                        icon = Icons.Rounded.Link,
                         label = "OTA URL",
                         value = url,
                         onValueChange = { url = it },
                         placeholder = "https://...",
-                        position = PetalGroupPosition.SINGLE,
+                        position = pos,
                     )
                 }
             }
         }
         item {
             PetalActionCard(
-                title = "Resolve Link",
-                subtitle = "Follow redirects & check headers",
-                icon = Icons.Rounded.Link,
                 onClick = { onResolve(url.trim()) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
-            )
+            ) {
+                Text("Resolve Link", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Follow redirects & check headers",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }

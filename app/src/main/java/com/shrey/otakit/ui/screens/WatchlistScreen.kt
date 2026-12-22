@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Star
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -30,8 +32,9 @@ fun WatchlistScreen(
         }
         item {
             PetalInfoCard(
+                icon = Icons.Rounded.Star,
                 title = "No tracked devices yet",
-                body = "Add devices from the Devices tab to monitor new OTA builds automatically.",
+                subtitle = "Add devices from the Devices tab to monitor new OTA builds automatically.",
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),

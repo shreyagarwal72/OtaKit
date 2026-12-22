@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -30,8 +32,9 @@ fun DownloadsScreen(
         }
         item {
             PetalInfoCard(
+                icon = Icons.Rounded.Download,
                 title = "No active downloads",
-                body = "OTA packages you download will appear here with progress and MD5 verification.",
+                subtitle = "OTA packages you download will appear here with progress and MD5 verification.",
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),

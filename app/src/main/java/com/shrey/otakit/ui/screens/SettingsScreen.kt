@@ -21,7 +21,6 @@ import androidx.compose.ui.unit.dp
 import com.shrey.otakit.ui.m3e.ExpressiveHeader
 import com.shrey.otakit.ui.m3e.PetalGroup
 import com.shrey.otakit.ui.m3e.PetalGroupNavigationRow
-import com.shrey.otakit.ui.m3e.PetalGroupPosition
 import com.shrey.otakit.ui.m3e.PetalGroupToggleRow
 import com.shrey.otakit.ui.m3e.PetalSectionLabel
 import com.shrey.otakit.ui.m3e.PetalStatusHeroCard
@@ -53,9 +52,11 @@ fun SettingsScreen(
             PetalStatusHeroCard(
                 title = "OtaKit",
                 subtitle = "Check for app updates",
-                active = true,
+                statusText = "Latest",
                 icon = Icons.Rounded.SystemUpdate,
-                onClick = onCheckAppUpdate,
+                statusActive = true,
+                actionLabel = "Check",
+                onActionClick = onCheckAppUpdate,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
@@ -69,23 +70,26 @@ fun SettingsScreen(
         }
         item {
             Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                PetalGroup {
-                    PetalGroupToggleRow(
-                        title = "Dynamic Color",
-                        subtitle = "Match system wallpaper palette",
-                        icon = Icons.Rounded.Palette,
-                        checked = dynamicColor,
-                        onCheckedChange = onDynamicColorChange,
-                        position = PetalGroupPosition.FIRST,
-                    )
-                    PetalGroupToggleRow(
-                        title = "AMOLED Black",
-                        subtitle = "Pure black backgrounds in dark mode",
-                        icon = Icons.Rounded.DarkMode,
-                        checked = amoledDark,
-                        onCheckedChange = onAmoledDarkChange,
-                        position = PetalGroupPosition.LAST,
-                    )
+                PetalGroup(rowCount = 2) { index, pos ->
+                    if (index == 0) {
+                        PetalGroupToggleRow(
+                            icon = Icons.Rounded.Palette,
+                            title = "Dynamic Color",
+                            subtitle = "Match system wallpaper palette",
+                            checked = dynamicColor,
+                            onCheckedChange = onDynamicColorChange,
+                            position = pos,
+                        )
+                    } else {
+                        PetalGroupToggleRow(
+                            icon = Icons.Rounded.DarkMode,
+                            title = "AMOLED Black",
+                            subtitle = "Pure black backgrounds in dark mode",
+                            checked = amoledDark,
+                            onCheckedChange = onAmoledDarkChange,
+                            position = pos,
+                        )
+                    }
                 }
             }
         }
@@ -97,22 +101,25 @@ fun SettingsScreen(
         }
         item {
             Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                PetalGroup {
-                    PetalGroupToggleRow(
-                        title = "Auto-check updates",
-                        subtitle = "Notify when new builds appear",
-                        icon = Icons.Rounded.Notifications,
-                        checked = autoCheck,
-                        onCheckedChange = onAutoCheckChange,
-                        position = PetalGroupPosition.FIRST,
-                    )
-                    PetalGroupNavigationRow(
-                        title = "Download Settings",
-                        subtitle = "Storage & MD5 verification",
-                        icon = Icons.Rounded.Download,
-                        position = PetalGroupPosition.LAST,
-                        onClick = {},
-                    )
+                PetalGroup(rowCount = 2) { index, pos ->
+                    if (index == 0) {
+                        PetalGroupToggleRow(
+                            icon = Icons.Rounded.Notifications,
+                            title = "Auto-check updates",
+                            subtitle = "Notify when new builds appear",
+                            checked = autoCheck,
+                            onCheckedChange = onAutoCheckChange,
+                            position = pos,
+                        )
+                    } else {
+                        PetalGroupNavigationRow(
+                            title = "Download Settings",
+                            subtitle = "Storage & MD5 verification",
+                            icon = Icons.Rounded.Download,
+                            position = pos,
+                            onClick = {},
+                        )
+                    }
                 }
             }
         }
@@ -124,21 +131,24 @@ fun SettingsScreen(
         }
         item {
             Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                PetalGroup {
-                    PetalGroupNavigationRow(
-                        title = "OtaKit by Shrey",
-                        subtitle = "Built with pure Spectra M3E UI",
-                        icon = Icons.Rounded.Info,
-                        position = PetalGroupPosition.FIRST,
-                        onClick = onCheckAppUpdate,
-                    )
-                    PetalGroupNavigationRow(
-                        title = "Open-Source Libraries",
-                        subtitle = "Licenses & attributions",
-                        icon = Icons.Rounded.Code,
-                        position = PetalGroupPosition.LAST,
-                        onClick = onOpenLibraries,
-                    )
+                PetalGroup(rowCount = 2) { index, pos ->
+                    if (index == 0) {
+                        PetalGroupNavigationRow(
+                            title = "OtaKit by Shrey",
+                            subtitle = "Built with pure Spectra M3E UI",
+                            icon = Icons.Rounded.Info,
+                            position = pos,
+                            onClick = onCheckAppUpdate,
+                        )
+                    } else {
+                        PetalGroupNavigationRow(
+                            title = "Open-Source Libraries",
+                            subtitle = "Licenses & attributions",
+                            icon = Icons.Rounded.Code,
+                            position = pos,
+                            onClick = onOpenLibraries,
+                        )
+                    }
                 }
             }
         }
