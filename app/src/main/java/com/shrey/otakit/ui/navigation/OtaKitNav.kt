@@ -1,5 +1,13 @@
 package com.shrey.otakit.ui.navigation
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,6 +50,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.shrey.otakit.ui.m3e.LocalAmoledEnabled
 import com.shrey.otakit.ui.m3e.PetalPageBackground
+import com.shrey.otakit.ui.m3e.SpectraPredictiveBackContainer
 import com.shrey.otakit.ui.screens.ArbCheckerScreen
 import com.shrey.otakit.ui.screens.DeviceDetailScreen
 import com.shrey.otakit.ui.screens.DevicesScreen
@@ -84,15 +93,17 @@ private val mainTabs = listOf(
 )
 
 @Composable
-fun OtaKitApp() {
+fun OtaKitApp(
+    dynamicColor: Boolean = true,
+    onDynamicColorChange: (Boolean) -> Unit = {},
+    amoledDark: Boolean = false,
+    onAmoledDarkChange: (Boolean) -> Unit = {},
+) {
     val navController = rememberNavController()
     val backStack by navController.currentBackStackEntryAsState()
     val currentRoute = backStack?.destination?.route
 
-    var dynamicColor by remember { mutableStateOf(true) }
-    var amoledDark by remember { mutableStateOf(false) }
     var autoCheck by remember { mutableStateOf(true) }
-
     val showNavBar = currentRoute in mainTabs.map { it.route }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -100,87 +111,103 @@ fun OtaKitApp() {
             pageKey = currentRoute ?: Routes.HOME,
             modifier = Modifier.fillMaxSize(),
         )
-        NavHost(
-            navController = navController,
-            startDestination = Routes.HOME,
+        SpectraPredictiveBackContainer(
+            canPop = !showNavBar,
+            onBack = { navController.popBackStack() },
             modifier = Modifier.fillMaxSize(),
         ) {
-            composable(Routes.WELCOME) {
-                WelcomeScreen(
-                    onGetStarted = {
-                        navController.navigate(Routes.HOME) {
-                            popUpTo(Routes.WELCOME) { inclusive = true }
-                        }
-                    },
-                )
+            NavHost(
+                navController = navController,
+                startDestination = Routes.HOME,
+                modifier = Modifier.fillMaxSize(),
+                enterTransition = { fadeIn(tween(220)) + slideInHorizontally(tween(240)) { it / 12 } },
+                exitTransition = { fadeOut(tween(180)) },
+                popEnterTransition = { fadeIn(tween(220)) },
+                popExitTransition = { fadeOut(tween(180)) + slideOutHorizontally(tween(220)) { it / 10 } },
+            ) {
+                composable(Routes.WELCOME) {
+                    WelcomeScreen(
+                        onGetStarted = {
+                            navController.navigate(Routes.HOME) {
+                                popUpTo(Routes.WELCOME) { inclusive = true }
+                            }
+                        },
+                    )
+                }
+                composable(Routes.HOME) {
+                    HomeScreen(
+                        onOpenWatchlist = { navController.navigate(Routes.WATCHLIST) },
+                        onOpenDownloads = { navController.navigate(Routes.DOWNLOADS) },
+                        onOpenHistory = { navController.navigate(Routes.HISTORY) },
+                        onOpenArbChecker = { navController.navigate(Routes.ARB_CHECKER) },
+                    )
+                }
+                composable(Routes.DEVICES) {
+                    DevicesScreen(
+                        onOpenDevice = { id ->
+                            navController.navigate("device_detail/$id")
+                        },
+                    )
+                }
+                composable(Routes.TOOLS) {
+                    ToolsScreen(
+                        onOpenManualQuery = { navController.navigate(Routes.MANUAL_QUERY) },
+                        onOpenLinkResolver = { navController.navigate(Routes.LINK_RESOLVER) },
+                        onOpenPartitionExtractor = { navController.navigate(Routes.PARTITION_EXTRACTOR) },
+                        onOpenArbChecker = { navController.navigate(Routes.ARB_CHECKER) },
+                        onOpenJsonInspector = { navController.navigate(Routes.JSON_INSPECTOR) },
+                    )
+                }
+                composable(Routes.SETTINGS) {
+                    SettingsScreen(
+                        dynamicColor = dynamicColor,
+                        onDynamicColorChange = onDynamicColorChange,
+                        amoledDark = amoledDark,
+                        onAmoledDarkChange = onAmoledDarkChange,
+                        autoCheck = autoCheck,
+                        onAutoCheckChange = { autoCheck = it },
+                    )
+                }
+                composable(
+                    route = Routes.DEVICE_DETAIL,
+                    arguments = listOf(navArgument("deviceId") { type = NavType.StringType }),
+                ) { entry ->
+                    val id = entry.arguments?.getString("deviceId").orEmpty()
+                    DeviceDetailScreen(
+                        deviceId = id,
+                        onBack = { navController.popBackStack() },
+                    )
+                }
+                composable(Routes.MANUAL_QUERY) { ManualQueryScreen(onBack = { navController.popBackStack() }) }
+                composable(Routes.LINK_RESOLVER) { LinkResolverScreen(onBack = { navController.popBackStack() }) }
+                composable(Routes.PARTITION_EXTRACTOR) { PartitionExtractorScreen(onBack = { navController.popBackStack() }) }
+                composable(Routes.ARB_CHECKER) { ArbCheckerScreen(onBack = { navController.popBackStack() }) }
+                composable(Routes.JSON_INSPECTOR) { JsonInspectorScreen(onBack = { navController.popBackStack() }) }
+                composable(Routes.WATCHLIST) { WatchlistScreen(onBack = { navController.popBackStack() }) }
+                composable(Routes.DOWNLOADS) { DownloadsScreen(onBack = { navController.popBackStack() }) }
+                composable(Routes.HISTORY) { HistoryScreen(onBack = { navController.popBackStack() }) }
             }
-            composable(Routes.HOME) {
-                HomeScreen(
-                    onOpenWatchlist = { navController.navigate(Routes.WATCHLIST) },
-                    onOpenDownloads = { navController.navigate(Routes.DOWNLOADS) },
-                    onOpenHistory = { navController.navigate(Routes.HISTORY) },
-                    onOpenArbChecker = { navController.navigate(Routes.ARB_CHECKER) },
-                )
-            }
-            composable(Routes.DEVICES) {
-                DevicesScreen(
-                    onOpenDevice = { id ->
-                        navController.navigate("device_detail/$id")
-                    },
-                )
-            }
-            composable(Routes.TOOLS) {
-                ToolsScreen(
-                    onOpenManualQuery = { navController.navigate(Routes.MANUAL_QUERY) },
-                    onOpenLinkResolver = { navController.navigate(Routes.LINK_RESOLVER) },
-                    onOpenPartitionExtractor = { navController.navigate(Routes.PARTITION_EXTRACTOR) },
-                    onOpenArbChecker = { navController.navigate(Routes.ARB_CHECKER) },
-                    onOpenJsonInspector = { navController.navigate(Routes.JSON_INSPECTOR) },
-                )
-            }
-            composable(Routes.SETTINGS) {
-                SettingsScreen(
-                    dynamicColor = dynamicColor,
-                    onDynamicColorChange = { dynamicColor = it },
-                    amoledDark = amoledDark,
-                    onAmoledDarkChange = { amoledDark = it },
-                    autoCheck = autoCheck,
-                    onAutoCheckChange = { autoCheck = it },
-                )
-            }
-            composable(
-                route = Routes.DEVICE_DETAIL,
-                arguments = listOf(navArgument("deviceId") { type = NavType.StringType }),
-            ) { entry ->
-                val id = entry.arguments?.getString("deviceId").orEmpty()
-                DeviceDetailScreen(
-                    deviceId = id,
-                    onBack = { navController.popBackStack() },
-                )
-            }
-            composable(Routes.MANUAL_QUERY) { ManualQueryScreen(onBack = { navController.popBackStack() }) }
-            composable(Routes.LINK_RESOLVER) { LinkResolverScreen(onBack = { navController.popBackStack() }) }
-            composable(Routes.PARTITION_EXTRACTOR) { PartitionExtractorScreen(onBack = { navController.popBackStack() }) }
-            composable(Routes.ARB_CHECKER) { ArbCheckerScreen(onBack = { navController.popBackStack() }) }
-            composable(Routes.JSON_INSPECTOR) { JsonInspectorScreen(onBack = { navController.popBackStack() }) }
-            composable(Routes.WATCHLIST) { WatchlistScreen(onBack = { navController.popBackStack() }) }
-            composable(Routes.DOWNLOADS) { DownloadsScreen(onBack = { navController.popBackStack() }) }
-            composable(Routes.HISTORY) { HistoryScreen(onBack = { navController.popBackStack() }) }
         }
-        if (showNavBar) {
+        AnimatedVisibility(
+            visible = showNavBar,
+            enter = slideInVertically(tween(220)) { it } + fadeIn(tween(200)),
+            exit = slideOutVertically(tween(180)) { it } + fadeOut(tween(160)),
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(horizontal = 20.dp, vertical = 14.dp),
+        ) {
             SpectraPillNavBar(
                 currentRoute = currentRoute,
                 onSelect = { route ->
-                    navController.navigate(route) {
-                        popUpTo(Routes.HOME) { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
+                    if (currentRoute != route) {
+                        navController.navigate(route) {
+                            popUpTo(Routes.HOME) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     }
                 },
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .navigationBarsPadding()
-                    .padding(horizontal = 20.dp, vertical = 14.dp),
             )
         }
     }

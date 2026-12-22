@@ -4,6 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import com.shrey.otakit.ui.m3e.SpectraExpressiveTheme
 import com.shrey.otakit.ui.navigation.OtaKitApp
 import dagger.hilt.android.AndroidEntryPoint
@@ -14,8 +18,20 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            SpectraExpressiveTheme {
-                OtaKitApp()
+            var dynamicColor by remember { mutableStateOf(true) }
+            var amoledDark by remember { mutableStateOf(false) }
+
+            SpectraExpressiveTheme(
+                dynamicColor = dynamicColor,
+                useAmoled = amoledDark,
+                bloomEnabled = true,
+            ) {
+                OtaKitApp(
+                    dynamicColor = dynamicColor,
+                    onDynamicColorChange = { dynamicColor = it },
+                    amoledDark = amoledDark,
+                    onAmoledDarkChange = { amoledDark = it },
+                )
             }
         }
     }
