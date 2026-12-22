@@ -567,8 +567,15 @@ fun PetalActionCard(
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         interactionSource = source,
-        content = content,
-    )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            content = content,
+        )
+    }
 }
 
 @Composable

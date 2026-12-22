@@ -1,7 +1,27 @@
 package com.shrey.otakit.ui.navigation
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Build
+import androidx.compose.material.icons.rounded.Devices
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -9,14 +29,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.shrey.otakit.ui.m3e.LocalAmoledEnabled
 import com.shrey.otakit.ui.m3e.PetalPageBackground
-import com.shrey.otakit.ui.m3e.SpectraFloatingNavBar
 import com.shrey.otakit.ui.screens.ArbCheckerScreen
 import com.shrey.otakit.ui.screens.DeviceDetailScreen
 import com.shrey.otakit.ui.screens.DevicesScreen
@@ -49,6 +74,15 @@ object Routes {
     const val HISTORY = "history"
 }
 
+private data class NavTab(val route: String, val label: String, val icon: ImageVector)
+
+private val mainTabs = listOf(
+    NavTab(Routes.HOME, "Home", Icons.Rounded.Home),
+    NavTab(Routes.DEVICES, "Devices", Icons.Rounded.Devices),
+    NavTab(Routes.TOOLS, "Tools", Icons.Rounded.Build),
+    NavTab(Routes.SETTINGS, "Settings", Icons.Rounded.Settings),
+)
+
 @Composable
 fun OtaKitApp() {
     val navController = rememberNavController()
@@ -59,7 +93,7 @@ fun OtaKitApp() {
     var amoledDark by remember { mutableStateOf(false) }
     var autoCheck by remember { mutableStateOf(true) }
 
-    val showNavBar = currentRoute in setOf(Routes.HOME, Routes.DEVICES, Routes.TOOLS, Routes.SETTINGS)
+    val showNavBar = currentRoute in mainTabs.map { it.route }
 
     Box(modifier = Modifier.fillMaxSize()) {
         PetalPageBackground(
@@ -124,47 +158,85 @@ fun OtaKitApp() {
                     onBack = { navController.popBackStack() },
                 )
             }
-            composable(Routes.MANUAL_QUERY) {
-                ManualQueryScreen(onBack = { navController.popBackStack() })
-            }
-            composable(Routes.LINK_RESOLVER) {
-                LinkResolverScreen(onBack = { navController.popBackStack() })
-            }
-            composable(Routes.PARTITION_EXTRACTOR) {
-                PartitionExtractorScreen(onBack = { navController.popBackStack() })
-            }
-            composable(Routes.ARB_CHECKER) {
-                ArbCheckerScreen(onBack = { navController.popBackStack() })
-            }
-            composable(Routes.JSON_INSPECTOR) {
-                JsonInspectorScreen(onBack = { navController.popBackStack() })
-            }
-            composable(Routes.WATCHLIST) {
-                WatchlistScreen(onBack = { navController.popBackStack() })
-            }
-            composable(Routes.DOWNLOADS) {
-                DownloadsScreen(onBack = { navController.popBackStack() })
-            }
-            composable(Routes.HISTORY) {
-                HistoryScreen(onBack = { navController.popBackStack() })
-            }
+            composable(Routes.MANUAL_QUERY) { ManualQueryScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.LINK_RESOLVER) { LinkResolverScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.PARTITION_EXTRACTOR) { PartitionExtractorScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.ARB_CHECKER) { ArbCheckerScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.JSON_INSPECTOR) { JsonInspectorScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.WATCHLIST) { WatchlistScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.DOWNLOADS) { DownloadsScreen(onBack = { navController.popBackStack() }) }
+            composable(Routes.HISTORY) { HistoryScreen(onBack = { navController.popBackStack() }) }
         }
         if (showNavBar) {
-            SpectraFloatingNavBar(
+            SpectraPillNavBar(
                 currentRoute = currentRoute,
-                detailTitle = null,
-                searchActive = false,
-                showLabels = true,
-                onNavigateHome = { navController.navigate(Routes.HOME) { launchSingleTop = true } },
-                onNavigateFlows = { navController.navigate(Routes.DEVICES) { launchSingleTop = true } },
-                onNavigateProfiles = { navController.navigate(Routes.TOOLS) { launchSingleTop = true } },
-                onNavigateNotifications = { navController.navigate(Routes.SETTINGS) { launchSingleTop = true } },
-                onNavigateSettings = { navController.navigate(Routes.SETTINGS) { launchSingleTop = true } },
-                onBack = { navController.popBackStack() },
-                onSearch = { navController.navigate(Routes.DEVICES) { launchSingleTop = true } },
-                onAi = { navController.navigate(Routes.TOOLS) { launchSingleTop = true } },
-                modifier = Modifier.align(Alignment.BottomCenter),
+                onSelect = { route ->
+                    navController.navigate(route) {
+                        popUpTo(Routes.HOME) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .navigationBarsPadding()
+                    .padding(horizontal = 20.dp, vertical = 14.dp),
             )
+        }
+    }
+}
+
+@Composable
+private fun SpectraPillNavBar(
+    currentRoute: String?,
+    onSelect: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val amoled = LocalAmoledEnabled.current
+    val pillBg = if (amoled) Color.Black else scheme.background
+
+    Surface(
+        modifier = modifier,
+        shape = CircleShape,
+        color = scheme.primary,
+        shadowElevation = 6.dp,
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            mainTabs.forEach { tab ->
+                val selected = currentRoute == tab.route
+                Row(
+                    modifier = Modifier
+                        .height(44.dp)
+                        .clip(CircleShape)
+                        .background(if (selected) pillBg else Color.Transparent)
+                        .clickable { onSelect(tab.route) }
+                        .padding(horizontal = if (selected) 16.dp else 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center,
+                ) {
+                    Icon(
+                        imageVector = tab.icon,
+                        contentDescription = tab.label,
+                        tint = if (selected) scheme.primary else scheme.onPrimary,
+                        modifier = Modifier.size(20.dp),
+                    )
+                    if (selected) {
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            text = tab.label,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold,
+                            color = scheme.primary,
+                            maxLines = 1,
+                        )
+                    }
+                }
+            }
         }
     }
 }

@@ -1,4 +1,4 @@
-name: Build APK
+name: Build Release APK
 
 on:
   push:
@@ -14,12 +14,14 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Setup Gradle
+      - name: Setup Gradle with Cache
         uses: gradle/actions/setup-gradle@v4
-      - name: Build Debug APK
-        run: chmod +x ./gradlew && ./gradlew assembleDebug --stacktrace
-      - name: Upload APK
+        with:
+          cache-read-only: false
+      - name: Build Release APK (R8 shrunk)
+        run: chmod +x ./gradlew && ./gradlew assembleRelease --build-cache --parallel --stacktrace
+      - name: Upload Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: OtaKit-Spectra-debug
-          path: app/build/outputs/apk/debug/*.apk
+          name: OtaKit-release
+          path: app/build/outputs/apk/release/*.apk
