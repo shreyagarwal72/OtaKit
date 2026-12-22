@@ -1,0 +1,192 @@
+import java.util.Properties
+
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.hilt)
+    id("kotlin-parcelize")
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.protobuf)
+    alias(libs.plugins.kotlin.compose)
+}
+
+// Load keystore properties from a separate, gitignored file
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties()
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(keystorePropertiesFile.inputStream())
+}
+
+android {
+    namespace = "com.abhinav.otapulse"
+    compileSdk = 37
+
+    signingConfigs {
+        create("release") {
+            val envKeystore = System.getenv("KEYSTORE_FILE")
+            val candidateFile = if (!envKeystore.isNullOrBlank()) file(envKeystore) else rootProject.file("keystore.jks")
+            storeFile = candidateFile
+            storePassword = System.getenv("STORE_PASSWORD")
+                ?: keystoreProperties["STORE_PASSWORD"] as? String
+                ?: ""
+            keyAlias = System.getenv("KEY_ALIAS")
+                ?: keystoreProperties["KEY_ALIAS"] as? String
+                ?: "release"
+            keyPassword = System.getenv("KEY_PASSWORD")
+                ?: keystoreProperties["KEY_PASSWORD"] as? String
+                ?: ""
+
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
+    }
+
+    defaultConfig {
+        applicationId = "com.vanshu.otakit"
+        minSdk = 29
+        targetSdk = 37
+        versionCode = 35
+        versionName = "6.0.0"
+
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            val releaseConfig = signingConfigs.getByName("release")
+            signingConfig = if (releaseConfig.storeFile?.exists() == true && !releaseConfig.storePassword.isNullOrEmpty()) {
+                releaseConfig
+            } else {
+                signingConfigs.getByName("debug")
+            }
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        viewBinding = false
+        buildConfig = true
+        compose = true
+    }
+
+    sourceSets {
+        getByName("main") {
+            assets {
+                srcDirs("../devices")
+            }
+        }
+    }
+
+    lint {
+        baseline = file("lint-baseline.xml")
+        abortOnError = false
+        checkReleaseBuilds = false
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
+protobuf {
+    protoc {
+        artifact = "com.google.protobuf:protoc:${libs.versions.protobuf.get()}"
+    }
+    generateProtoTasks {
+        all().forEach { task ->
+            task.builtins {
+                register("java") {
+                    option("lite")
+                }
+                register("kotlin") {
+                    option("lite")
+                }
+            }
+        }
+    }
+}
+
+dependencies {
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.material)
+    implementation(libs.androidx.activity)
+    implementation(libs.androidx.activity.ktx)
+    implementation(libs.gson)
+
+    // Lifecycle
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.lifecycle.livedata.ktx)
+
+    // Compose
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.ui)
+    implementation(libs.androidx.material3)
+    implementation(libs.androidx.graphics.shapes)
+    implementation(libs.material.kolor)
+    implementation(libs.androidx.material.icons.extended)
+    implementation(libs.androidx.ui.tooling.preview)
+    implementation(libs.androidx.compose.animation)
+    implementation(libs.androidx.ui.text.google.fonts)
+    implementation(libs.androidx.material3.window.size)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.hilt.navigation.compose)
+    debugImplementation(libs.androidx.ui.tooling)
+
+    // Hilt
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+    ksp(libs.androidx.hilt.compiler)
+
+    // WorkManager
+    implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.dynamicanimation.ktx)
+    implementation(libs.hilt.work)
+
+    // Coroutines
+    implementation(libs.kotlinx.coroutines.android)
+
+    // JSON
+    implementation(libs.json)
+
+    implementation(libs.okhttp)
+    implementation(libs.timber)
+    implementation(libs.markwon)
+
+    // Room
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    ksp(libs.room.compiler)
+
+    // ARB extraction - XZ/LZMA decompression
+    implementation(libs.commons.compress)
+    implementation(libs.brotli)
+    implementation(libs.xz)
+    implementation(libs.protobuf.javalite)
+    implementation(libs.protobuf.kotlin.lite)
+
+    // Tests
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
+}

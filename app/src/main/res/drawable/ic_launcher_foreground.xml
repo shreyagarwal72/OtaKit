@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="0"
+        android:pivotY="0"
+        android:scaleX="0.19"
+        android:scaleY="0.19"
+        android:translateX="5.36"
+        android:translateY="8.02">
+
+        <!-- Bottom firmware card -->
+        <path
+            android:fillColor="#2A313C"
+            android:pathData="M144,294 h224 a28,28 0 0 1 28,28 v28 a28,28 0 0 1 -28,28 h-224 a28,28 0 0 1 -28,-28 v-28 a28,28 0 0 1 28,-28 z" />
+
+        <!-- Middle firmware card -->
+        <path
+            android:fillColor="#F4F1EA"
+            android:pathData="M144,216 h224 a28,28 0 0 1 28,28 v28 a28,28 0 0 1 -28,28 h-224 a28,28 0 0 1 -28,-28 v-28 a28,28 0 0 1 28,-28 z" />
+
+        <!-- Indicator dot 1 -->
+        <path
+            android:fillColor="#16191D"
+            android:pathData="M164,247 a11,11 0 1,0 0,22 a11,11 0 1,0 0,-22 z" />
+
+        <!-- Indicator dot 2 -->
+        <path
+            android:fillAlpha="0.35"
+            android:fillColor="#16191D"
+            android:pathData="M198,247 a11,11 0 1,0 0,22 a11,11 0 1,0 0,-22 z" />
+
+        <!-- Playful coral download pill overlapping top -->
+        <path
+            android:fillColor="#FF6B4A"
+            android:pathData="M256,106 a56,56 0 0 1 56,56 v36 a56,56 0 0 1 -112,0 v-36 a56,56 0 0 1 56,-56 z" />
+
+        <!-- Downward arrow shaft -->
+        <path
+            android:pathData="M256,146 L256,208"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="24" />
+
+        <!-- Downward arrow head -->
+        <path
+            android:pathData="M228,184 L256,212 L284,184"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="24" />
+    </group>
+</vector>

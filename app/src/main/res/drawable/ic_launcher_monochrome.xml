@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="0"
+        android:pivotY="0"
+        android:scaleX="0.19"
+        android:scaleY="0.19"
+        android:translateX="5.36"
+        android:translateY="8.02">
+
+        <!-- Bottom firmware card -->
+        <path
+            android:fillAlpha="0.45"
+            android:fillColor="#000000"
+            android:pathData="M144,294 h224 a28,28 0 0 1 28,28 v28 a28,28 0 0 1 -28,28 h-224 a28,28 0 0 1 -28,-28 v-28 a28,28 0 0 1 28,-28 z" />
+
+        <!-- Middle firmware card -->
+        <path
+            android:fillColor="#000000"
+            android:pathData="M144,216 h224 a28,28 0 0 1 28,28 v28 a28,28 0 0 1 -28,28 h-224 a28,28 0 0 1 -28,-28 v-28 a28,28 0 0 1 28,-28 z" />
+
+        <!-- Download pill outline for clean monochrome contrast -->
+        <path
+            android:fillColor="#000000"
+            android:pathData="M256,106 a56,56 0 0 1 56,56 v36 a56,56 0 0 1 -112,0 v-36 a56,56 0 0 1 56,-56 z" />
+
+        <!-- Cutout-style arrow -->
+        <path
+            android:pathData="M256,146 L256,208"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeWidth="24" />
+        <path
+            android:pathData="M228,184 L256,212 L284,184"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="24" />
+    </group>
+</vector>
