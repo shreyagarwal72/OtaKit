@@ -8,7 +8,7 @@
     <path
         android:fillColor="@color/widget_accent"
         android:pathData="M6,2h12c2.2,0 4,1.8 4,4v12c0,2.2 -1.8,4 -4,4H6c-2.2,0 -4,-1.8 -4,-4V6c0,-2.2 1.8,-4 4,-4z" />
-    <!-- Pulse Waveform Symbol for OTA Pulse -->
+    <!-- Pulse Waveform Symbol for OtaKit -->
     <path
         android:pathData="M4,12h3.5l2.2,-5.5l3.6,11l2.2,-5.5h4.5"
         android:strokeWidth="2.0"

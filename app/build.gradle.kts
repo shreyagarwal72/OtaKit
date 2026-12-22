@@ -17,7 +17,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.abhinav.otapulse"
+    namespace = "com.shrey.otakit"
     compileSdk = 37
 
     signingConfigs {

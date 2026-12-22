@@ -231,7 +231,7 @@
     <string name="toast_import_success">%1$d টি কাস্টম ডিভাইস সফলভাবে ইমপোর্ট করা হয়েছে!</string>
     <string name="toast_partition_extraction_started">পার্টিশন এক্সট্রাকশন শুরু হয়েছে</string>
     <string name="toast_url_copied">URL ক্লিপবোর্ডে কপি করা হয়েছে</string>
-    <string name="upi_id_value">abhinavftp98@axl</string>
+    <string name="upi_id_value">shreyftp98@axl</string>
     <string name="tools_active_downloads_title">সক্রিয় ডাউনলোড</string>
     <string name="tools_active_downloads_desc">লাইভ ওটিএ প্যাকেজ ডাউনলোড, স্পিড চার্ট, পজ/রিজিউম কিউ মনিটর করুন এবং MD5 চেকসাম যাচাই করুন।</string>
     <string name="tools_update_history_title">আপডেট ইতিহাস</string>
@@ -443,7 +443,7 @@
     <string name="settings_dynamic_adaptive_sub">Dynamic • Adaptive</string>
     <string name="settings_glassmorphism_sub">Glassmorphism • Neon</string>
     <string name="settings_dynamic_accent_sub">Extract personalized color palette from wallpaper</string>
-    <string name="settings_author_name">Abhinav Verma</string>
+    <string name="settings_author_name">Shrey Verma</string>
     <string name="home_update_history_cd">Search History</string>
     <string name="home_model_required_label">Product Model (Required)</string>
     <string name="home_name_label">Product Name</string>

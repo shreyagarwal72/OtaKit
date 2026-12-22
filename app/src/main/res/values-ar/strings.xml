@@ -28,7 +28,7 @@
     <string name="about_app_description">ابحث عن أحدث تحديثات OTA لجهازك. يدعم أجهزة OnePlus و realme و OPPO. قد لا تكون بعض الطرازات مدعومة بعد.</string>
     
     <string name="creator_avatar_desc">الصورة الرمزية للمنشئ</string>
-    <string name="creator_name">Abhinav Verma</string>
+    <string name="creator_name">Shrey Verma</string>
     
     
     
@@ -231,7 +231,7 @@
     <string name="toast_import_success">تم استيراد %1$d من الأجهزة المخصصة بنجاح!</string>
     <string name="toast_partition_extraction_started">بدأ استخراج الأقسام</string>
     <string name="toast_url_copied">تم نسخ الرابط إلى الحافظة</string>
-    <string name="upi_id_value">abhinavftp98@axl</string>
+    <string name="upi_id_value">shreyftp98@axl</string>
     <string name="tools_active_downloads_title">التنزيلات النشطة</string>
     <string name="tools_active_downloads_desc">مراقبة تنزيلات حزم OTA المباشرة، ومخططات السرعة، وقوائم الإيقاف المؤقت/الاستئناف، والتحقق من المجموع الاختباري MD5.</string>
     <string name="tools_update_history_title">سجل التحديثات</string>
@@ -443,7 +443,7 @@
     <string name="settings_dynamic_adaptive_sub">Dynamic • Adaptive</string>
     <string name="settings_glassmorphism_sub">Glassmorphism • Neon</string>
     <string name="settings_dynamic_accent_sub">Extract personalized color palette from wallpaper</string>
-    <string name="settings_author_name">Abhinav Verma</string>
+    <string name="settings_author_name">Shrey Verma</string>
     <string name="home_update_history_cd">Search History</string>
     <string name="home_model_required_label">Product Model (Required)</string>
     <string name="home_name_label">Product Name</string>

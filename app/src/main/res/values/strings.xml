@@ -37,7 +37,7 @@
     <string name="about_app_description">Find the latest OTA updates for your device. Supports OnePlus, realme, and OPPO devices. Some models may not yet be supported.</string>
     
     <string name="creator_avatar_desc">Creator\'s avatar</string>
-    <string name="creator_name">Abhinav Verma</string>
+    <string name="creator_name">Shrey Verma</string>
     
     
     
@@ -51,7 +51,7 @@
     
     <!-- Removed as Razorpay is gone and we have a new UPI copy card -->
     
-    <string name="upi_id_value">abhinavftp98@axl</string>
+    <string name="upi_id_value">shreyftp98@axl</string>
     <string name="upi_id_copied_toast">UPI copied to clipboard</string>
 
     <string name="crypto_wallet_title">Crypto Wallet</string>
@@ -628,7 +628,7 @@
     <string name="settings_dynamic_adaptive_sub">Dynamic • Adaptive</string>
     <string name="settings_glassmorphism_sub">Glassmorphism • Neon</string>
     <string name="settings_dynamic_accent_sub">Extract personalized color palette from wallpaper</string>
-    <string name="settings_author_name">Abhinav Verma</string>
+    <string name="settings_author_name">Shrey Verma</string>
     <string name="home_update_history_cd">Search History</string>
     <string name="home_model_required_label">Product Model (Required)</string>
     <string name="home_name_label">Product Name</string>

@@ -1,14 +1,14 @@
-# ProGuard rules for OTA Pulse
+# ProGuard rules for OtaKit
 
 # ---- Gson ----
 # Keep Gson-serialized model classes
 -keepattributes Signature
 -keepattributes *Annotation*
--keep class com.abhinav.otapulse.catalog.model.** { *; }
--keep class com.abhinav.otapulse.core.model.** { *; }
--keep class com.abhinav.otapulse.core.network.** { *; }
--keep class com.abhinav.otapulse.core.download.** { *; }
--keep class com.abhinav.otapulse.ota.resume.** { *; }
+-keep class com.shrey.otakit.catalog.model.** { *; }
+-keep class com.shrey.otakit.core.model.** { *; }
+-keep class com.shrey.otakit.core.network.** { *; }
+-keep class com.shrey.otakit.core.download.** { *; }
+-keep class com.shrey.otakit.ota.resume.** { *; }
 -keepclassmembers class * {
     @com.google.gson.annotations.SerializedName <fields>;
 }

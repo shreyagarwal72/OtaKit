@@ -28,7 +28,7 @@
     <string name="about_app_description">ค้นหาการอัปเดต OTA ล่าสุดสำหรับอุปกรณ์ของคุณ รองรับอุปกรณ์ OnePlus, realme และ OPPO บางรุ่นอาจยังไม่ได้รับการรองรับในขณะนี้</string>
     
     <string name="creator_avatar_desc">รูปประจำตัวของผู้สร้าง</string>
-    <string name="creator_name">Abhinav Verma</string>
+    <string name="creator_name">Shrey Verma</string>
     
     
     
@@ -231,7 +231,7 @@
     <string name="toast_import_success">นำเข้าอุปกรณ์กำหนดเอง %1$d รายการสำเร็จแล้ว!</string>
     <string name="toast_partition_extraction_started">เริ่มการสกัดพาร์ติชันแล้ว</string>
     <string name="toast_url_copied">คัดลอก URL ลงในคลิปบอร์ดแล้ว</string>
-    <string name="upi_id_value">abhinavftp98@axl</string>
+    <string name="upi_id_value">shreyftp98@axl</string>
     <string name="tools_active_downloads_title">การดาวน์โหลดที่ใช้งานอยู่</string>
     <string name="tools_active_downloads_desc">ตรวจสอบการดาวน์โหลดแพ็กเกจ OTA สด แผนภูมิความเร็ว คิวหยุดชั่วคราว/เล่นต่อ และตรวจสอบเช็คซัม MD5</string>
     <string name="tools_update_history_title">ประวัติการอัปเดต</string>
@@ -443,7 +443,7 @@
     <string name="settings_dynamic_adaptive_sub">Dynamic • Adaptive</string>
     <string name="settings_glassmorphism_sub">Glassmorphism • Neon</string>
     <string name="settings_dynamic_accent_sub">Extract personalized color palette from wallpaper</string>
-    <string name="settings_author_name">Abhinav Verma</string>
+    <string name="settings_author_name">Shrey Verma</string>
     <string name="home_update_history_cd">Search History</string>
     <string name="home_model_required_label">Product Model (Required)</string>
     <string name="home_name_label">Product Name</string>

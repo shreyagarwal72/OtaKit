@@ -28,7 +28,7 @@
     <string name="about_app_description">查找您设备的最新 OTA 更新。支持一加、realme 和 OPPO 设备。某些型号可能尚不支持。</string>
     
     <string name="creator_avatar_desc">创作者头像</string>
-    <string name="creator_name">Abhinav Verma</string>
+    <string name="creator_name">Shrey Verma</string>
     
     
     
@@ -231,7 +231,7 @@
     <string name="toast_import_success">成功导入 %1$d 个自定义设备！</string>
     <string name="toast_partition_extraction_started">开始提取分区</string>
     <string name="toast_url_copied">URL 已复制到剪贴板</string>
-    <string name="upi_id_value">abhinavftp98@axl</string>
+    <string name="upi_id_value">shreyftp98@axl</string>
     <string name="tools_active_downloads_title">当前下载</string>
     <string name="tools_active_downloads_desc">实时监控 OTA 固件包下载进度、速度图表、暂停/恢复队列，并校验 MD5 校验和。</string>
     <string name="tools_update_history_title">更新历史</string>
@@ -443,7 +443,7 @@
     <string name="settings_dynamic_adaptive_sub">Dynamic • Adaptive</string>
     <string name="settings_glassmorphism_sub">Glassmorphism • Neon</string>
     <string name="settings_dynamic_accent_sub">从当前桌面壁纸中提取个性化配色方案</string>
-    <string name="settings_author_name">Abhinav Verma</string>
+    <string name="settings_author_name">Shrey Verma</string>
     <string name="home_update_history_cd">Search History</string>
     <string name="home_model_required_label">产品型号 (必填)</string>
     <string name="home_name_label">产品名称</string>

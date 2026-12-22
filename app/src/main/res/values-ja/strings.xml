@@ -28,7 +28,7 @@
     <string name="about_app_description">お使いのデバイスの最新のOTAアップデートを見つけます。OnePlus、realme、OPPOのデバイスをサポートしています。一部のモデルはまだサポートされていない場合があります。</string>
     
     <string name="creator_avatar_desc">作成者のアバター</string>
-    <string name="creator_name">Abhinav Verma</string>
+    <string name="creator_name">Shrey Verma</string>
     
     
     
@@ -231,7 +231,7 @@
     <string name="toast_import_success">%1$d件のカスタムデバイスを正常にインポートしました！</string>
     <string name="toast_partition_extraction_started">パーティションの抽出を開始しました</string>
     <string name="toast_url_copied">URLをクリップボードにコピーしました</string>
-    <string name="upi_id_value">abhinavftp98@axl</string>
+    <string name="upi_id_value">shreyftp98@axl</string>
     <string name="tools_active_downloads_title">アクティブなダウンロード</string>
     <string name="tools_active_downloads_desc">ライブOTAパッケージのダウンロード、速度チャート、一時停止/再開キューを監視し、MD5チェックサムを検証します。</string>
     <string name="tools_update_history_title">アップデート履歴</string>
@@ -443,7 +443,7 @@
     <string name="settings_dynamic_adaptive_sub">Dynamic • Adaptive</string>
     <string name="settings_glassmorphism_sub">Glassmorphism • Neon</string>
     <string name="settings_dynamic_accent_sub">Extract personalized color palette from wallpaper</string>
-    <string name="settings_author_name">Abhinav Verma</string>
+    <string name="settings_author_name">Shrey Verma</string>
     <string name="home_update_history_cd">Search History</string>
     <string name="home_model_required_label">Product Model (Required)</string>
     <string name="home_name_label">Product Name</string>

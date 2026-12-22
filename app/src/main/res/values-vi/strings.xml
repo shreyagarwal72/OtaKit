@@ -28,7 +28,7 @@
     <string name="about_app_description">Tìm các bản cập nhật OTA mới nhất cho thiết bị của bạn. Hỗ trợ các thiết bị OnePlus, realme và OPPO. Một số mẫu có thể chưa được hỗ trợ.</string>
     
     <string name="creator_avatar_desc">Ảnh đại diện của người tạo</string>
-    <string name="creator_name">Abhinav Verma</string>
+    <string name="creator_name">Shrey Verma</string>
     
     
     
@@ -231,7 +231,7 @@
     <string name="toast_import_success">Đã nhập %1$d thiết bị tùy chỉnh thành công!</string>
     <string name="toast_partition_extraction_started">Đã bắt đầu trích xuất phân vùng</string>
     <string name="toast_url_copied">Đã sao chép URL vào bộ nhớ tạm</string>
-    <string name="upi_id_value">abhinavftp98@axl</string>
+    <string name="upi_id_value">shreyftp98@axl</string>
     <string name="tools_active_downloads_title">Tải xuống đang hoạt động</string>
     <string name="tools_active_downloads_desc">Theo dõi quá trình tải xuống gói OTA trực tiếp, biểu đồ tốc độ, hàng đợi tạm dừng/tiếp tục và xác minh tổng kiểm tra MD5.</string>
     <string name="tools_update_history_title">Lịch sử cập nhật</string>
@@ -443,7 +443,7 @@
     <string name="settings_dynamic_adaptive_sub">Dynamic • Adaptive</string>
     <string name="settings_glassmorphism_sub">Glassmorphism • Neon</string>
     <string name="settings_dynamic_accent_sub">Extract personalized color palette from wallpaper</string>
-    <string name="settings_author_name">Abhinav Verma</string>
+    <string name="settings_author_name">Shrey Verma</string>
     <string name="home_update_history_cd">Search History</string>
     <string name="home_model_required_label">Product Model (Required)</string>
     <string name="home_name_label">Product Name</string>

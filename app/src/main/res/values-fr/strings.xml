@@ -28,7 +28,7 @@
     <string name="about_app_description">Trouvez les dernières mises à jour OTA pour votre appareil. Supporte les appareils OnePlus, realme et OPPO. Certains modèles pourraient ne pas être encore supportés.</string>
     
     <string name="creator_avatar_desc">Avatar du créateur</string>
-    <string name="creator_name">Abhinav Verma</string>
+    <string name="creator_name">Shrey Verma</string>
     
     
     
@@ -231,7 +231,7 @@
     <string name="toast_import_success">%1$d appareils personnalisés importés avec succès !</string>
     <string name="toast_partition_extraction_started">Extraction des partitions démarrée</string>
     <string name="toast_url_copied">URL copiée dans le presse-papiers</string>
-    <string name="upi_id_value">abhinavftp98@axl</string>
+    <string name="upi_id_value">shreyftp98@axl</string>
     <string name="tools_active_downloads_title">Téléchargements actifs</string>
     <string name="tools_active_downloads_desc">Surveillez les téléchargements de paquets OTA en direct, les graphiques de vitesse, les files de pause/reprise et vérifiez les sommes de contrôle MD5.</string>
     <string name="tools_update_history_title">Historique des mises à jour</string>
@@ -443,7 +443,7 @@
     <string name="settings_dynamic_adaptive_sub">Dynamic • Adaptive</string>
     <string name="settings_glassmorphism_sub">Glassmorphism • Neon</string>
     <string name="settings_dynamic_accent_sub">Extraire la palette de couleurs du fond d\'écran</string>
-    <string name="settings_author_name">Abhinav Verma</string>
+    <string name="settings_author_name">Shrey Verma</string>
     <string name="home_update_history_cd">Search History</string>
     <string name="home_model_required_label">Modèle du produit (Requis)</string>
     <string name="home_name_label">Nom du produit</string>

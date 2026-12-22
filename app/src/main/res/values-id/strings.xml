@@ -28,7 +28,7 @@
     <string name="about_app_description">Temukan pembaruan OTA terbaru untuk perangkat Anda. Mendukung perangkat OnePlus, realme, dan OPPO. Beberapa model mungkin belum didukung.</string>
     
     <string name="creator_avatar_desc">Avatar pembuat</string>
-    <string name="creator_name">Abhinav Verma</string>
+    <string name="creator_name">Shrey Verma</string>
     
     
     
@@ -231,7 +231,7 @@
     <string name="toast_import_success">%1$d perangkat kustom berhasil diimpor!</string>
     <string name="toast_partition_extraction_started">Ekstraksi partisi dimulai</string>
     <string name="toast_url_copied">URL disalin ke papan klip</string>
-    <string name="upi_id_value">abhinavftp98@axl</string>
+    <string name="upi_id_value">shreyftp98@axl</string>
     <string name="tools_active_downloads_title">Unduhan Aktif</string>
     <string name="tools_active_downloads_desc">Pantau unduhan paket OTA langsung, grafik kecepatan, antrean jeda/lanjutkan, dan verifikasi checksum MD5.</string>
     <string name="tools_update_history_title">Riwayat Pembaruan</string>
@@ -443,7 +443,7 @@
     <string name="settings_dynamic_adaptive_sub">Dynamic • Adaptive</string>
     <string name="settings_glassmorphism_sub">Glassmorphism • Neon</string>
     <string name="settings_dynamic_accent_sub">Extract personalized color palette from wallpaper</string>
-    <string name="settings_author_name">Abhinav Verma</string>
+    <string name="settings_author_name">Shrey Verma</string>
     <string name="home_update_history_cd">Search History</string>
     <string name="home_model_required_label">Product Model (Required)</string>
     <string name="home_name_label">Product Name</string>

@@ -28,7 +28,7 @@
     <string name="about_app_description">Найдите последние обновления OTA для вашего устройства. Поддерживает устройства OnePlus, realme и OPPO. Некоторые модели могут пока не поддерживаться.</string>
     
     <string name="creator_avatar_desc">Аватар создателя</string>
-    <string name="creator_name">Abhinav Verma</string>
+    <string name="creator_name">Shrey Verma</string>
     
     
     
@@ -231,7 +231,7 @@
     <string name="toast_import_success">Успешно импортировано устройств: %1$d!</string>
     <string name="toast_partition_extraction_started">Извлечение разделов началось</string>
     <string name="toast_url_copied">URL скопирован в буфер обмена</string>
-    <string name="upi_id_value">abhinavftp98@axl</string>
+    <string name="upi_id_value">shreyftp98@axl</string>
     <string name="tools_active_downloads_title">Активные загрузки</string>
     <string name="tools_active_downloads_desc">Отслеживайте загрузки пакетов OTA в реальном времени, графики скорости, очереди паузы/возобновления и проверяйте контрольные суммы MD5.</string>
     <string name="tools_update_history_title">История обновлений</string>
@@ -443,7 +443,7 @@
     <string name="settings_dynamic_adaptive_sub">Dynamic • Adaptive</string>
     <string name="settings_glassmorphism_sub">Glassmorphism • Neon</string>
     <string name="settings_dynamic_accent_sub">Extract personalized color palette from wallpaper</string>
-    <string name="settings_author_name">Abhinav Verma</string>
+    <string name="settings_author_name">Shrey Verma</string>
     <string name="home_update_history_cd">Search History</string>
     <string name="home_model_required_label">Product Model (Required)</string>
     <string name="home_name_label">Product Name</string>

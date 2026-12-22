@@ -231,7 +231,7 @@
     <string name="toast_import_success">%1$d कस्टम डिवाइस सफलतापूर्वक आयात किए गए!</string>
     <string name="toast_partition_extraction_started">विभाजन निष्कर्षण शुरू हुआ</string>
     <string name="toast_url_copied">URL क्लिपबोर्ड पर कॉपी किया गया</string>
-    <string name="upi_id_value">abhinavftp98@axl</string>
+    <string name="upi_id_value">shreyftp98@axl</string>
     <string name="tools_active_downloads_title">सक्रिय डाउनलोड (Active Downloads)</string>
     <string name="tools_active_downloads_desc">लाइव ओटीए पैकेज डाउनलोड, स्पीड चार्ट्स, पॉज़/रिज़्यूम कतारों की निगरानी करें और MD5 चेकसम सत्यापित करें।</string>
     <string name="tools_update_history_title">सर्च इतिहास (Search History)</string>
@@ -443,7 +443,7 @@
     <string name="settings_dynamic_adaptive_sub">डायनामिक · अडैप्टिव</string>
     <string name="settings_glassmorphism_sub">ग्लासमॉर्फ़िज़्म · नियॉन</string>
     <string name="settings_dynamic_accent_sub">वॉलपेपर से व्यक्तिगत रंग पैलेट निकालें</string>
-    <string name="settings_author_name">अभिनव वर्मा (Abhinav Verma)</string>
+    <string name="settings_author_name">अभिनव वर्मा (Shrey Verma)</string>
     <string name="home_update_history_cd">सर्च इतिहास</string>
     <string name="home_model_required_label">उत्पाद मॉडल (अनिवार्य)</string>
     <string name="home_name_label">उत्पाद का नाम</string>
