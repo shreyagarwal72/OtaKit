@@ -5,6 +5,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import android.os.Build
 import android.view.WindowManager
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalView
@@ -116,16 +117,10 @@ fun SpectraSearchField(
     modifier: Modifier = Modifier,
     autoFocus: Boolean = false,
 ) {
-    val focusRequester = androidx.compose.runtime.remember { androidx.compose.ui.focus.FocusRequester() }
-    if (autoFocus) {
-        androidx.compose.runtime.LaunchedEffect(Unit) {
-            runCatching { focusRequester.requestFocus() }
-        }
-    }
     androidx.compose.material3.OutlinedTextField(
         value = query,
         onValueChange = onQueryChange,
-        modifier = modifier.fillMaxWidth().let { androidx.compose.ui.focus.focusRequester(it, focusRequester) },
+        modifier = modifier.fillMaxWidth(),
         placeholder = { androidx.compose.material3.Text(placeholder, style = PetalText.rowSubtitle) },
         leadingIcon = {
             androidx.compose.material3.Icon(SpectraIcons.Search, contentDescription = null, tint = androidx.compose.material3.MaterialTheme.colorScheme.primary)
